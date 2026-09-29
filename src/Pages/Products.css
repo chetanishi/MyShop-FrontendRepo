@@ -1,0 +1,223 @@
+
+/* Main Container */
+.products-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* Page Heading */
+.products-heading {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 30px;
+}
+
+/* Products Grid */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* Product Card */
+.product-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Card Hover Effect */
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Product Image */
+.product-image {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    padding: 15px;
+    background: #f9fafb;
+}
+
+/* Product Information */
+.product-info {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* Product Title */
+.product-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+/* Product Description */
+.product-description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+/* Product Category */
+.product-category {
+    font-size: 13px;
+    color: #777;
+    text-transform: capitalize;
+    margin-bottom: 10px;
+}
+
+/* Product Price */
+.product-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #16a34a;
+    margin-top: auto;
+}
+
+/* Loading */
+.loading {
+    text-align: center;
+    margin-top: 80px;
+    color: #555;
+}
+
+/* Responsive Design */
+
+/* Tablets and Small Laptops */
+@media (max-width: 1100px) {
+    .products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .products-heading {
+        font-size: 28px;
+    }
+
+    .product-image {
+        height: 190px;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 480px) {
+    .products-container {
+        padding: 20px 12px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .products-heading {
+        font-size: 24px;
+    }
+
+    .product-image {
+        height: 230px;
+    }
+}
+
+/* Product Card Hover Effect */
+.product-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Hover Effect */
+.product-card:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.2);
+    border-color: #93c5fd;
+    z-index: 2;
+    cursor: pointer;
+}
+
+/* Smooth Image Zoom */
+.product-image {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    padding: 15px;
+    background: #f9fafb;
+    transition: transform 0.4s ease;
+}
+
+/* Zoom Image on Card Hover */
+.product-card:hover .product-image {
+    transform: scale(1.08);
+}
+
+/* Smooth Text Color Transition */
+.product-title,
+.product-description,
+.product-category,
+.product-price {
+    transition: color 0.3s ease;
+}
+
+/* Text Color Change on Hover */
+.product-card:hover .product-title {
+    color: #1d4ed8;
+}
+
+.product-card:hover .product-description {
+    color: #334155;
+}
+
+.product-card:hover .product-category {
+    color: #475569;
+}
+
+.product-card:hover .product-price {
+    color: #15803d;
+}
+
+.product-card {
+    cursor: pointer;
+}
+
+.view-details-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.3s ease;
+}
+
+.view-details-btn:hover {
+    background: #1d4ed8;
+}

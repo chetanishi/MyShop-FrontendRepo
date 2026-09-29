@@ -1,0 +1,144 @@
+
+
+.product-details-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* Back Button */
+.back-btn {
+    background: #f3f4f6;
+    color: #333;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: background 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #e5e7eb;
+}
+
+/* Main Details Card */
+.product-details-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background: white;
+    padding: 30px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Product Image */
+.product-details-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f9fafb;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.product-details-image img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+}
+
+/* Product Information */
+.product-details-info h1 {
+    font-size: 30px;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+.details-category {
+    color: #777;
+    text-transform: capitalize;
+    margin-bottom: 15px;
+}
+
+.details-description {
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.details-price {
+    color: #16a34a;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.product-details-info p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+    color: #555;
+}
+
+/* Add to Cart Button */
+.add-to-cart-btn {
+    width: 100%;
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+    background: #15803d;
+}
+
+/* Error Message */
+.error-message {
+    text-align: center;
+    color: #dc2626;
+    margin-top: 50px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .product-details-card {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 20px;
+    }
+
+    .product-details-info h1 {
+        font-size: 24px;
+    }
+
+    .product-details-image img {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-details-container {
+        padding: 20px 12px;
+    }
+
+    .product-details-card {
+        padding: 15px;
+    }
+
+    .product-details-info h1 {
+        font-size: 22px;
+    }
+
+    .details-price {
+        font-size: 24px;
+    }
+}
