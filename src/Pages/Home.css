@@ -1,0 +1,16 @@
+.home-page {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.hero-banner {
+  width: 100%;
+  overflow: hidden;
+}
+
+.banner-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}

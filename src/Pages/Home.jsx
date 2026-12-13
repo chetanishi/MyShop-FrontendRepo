@@ -1,11 +1,18 @@
+import HomeElectronics from "./Home/HomeElectronics";
+import HomeFashions from "./Home/HomeFashions";
+import HomeProducts from "./Home/HomeProducts";
 
+function Home() {
+  return (
+      <>
+         {/* Products Section */}
+            <HomeProducts />
 
-function Home()
-{
-    return(
-        <>
-        <h2>This is Home Page</h2>
-        </>
-    )
+            <HomeElectronics />
+            <HomeFashions />
+      </>
+
+  );
 }
+
 export default Home;

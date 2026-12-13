@@ -1,0 +1,252 @@
+
+/* OTP popup background */
+.otp-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+}
+
+/* OTP popup box */
+.otp-modal {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    animation: otpPopup 0.25s ease;
+}
+
+@keyframes otpPopup {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.otp-modal h2 {
+    margin-bottom: 12px;
+}
+
+.otp-description {
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.otp-email {
+    font-weight: 600;
+    color: #2563eb;
+    margin-bottom: 25px;
+    word-break: break-word;
+}
+
+/* Close button */
+.otp-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+    color: #555;
+}
+
+/* OTP timer */
+.otp-timer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    padding: 12px;
+    background: #f3f4f6;
+    border-radius: 8px;
+}
+
+.otp-timer strong {
+    font-size: 20px;
+    color: #2563eb;
+}
+
+.otp-expired {
+    color: #dc2626;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* OTP buttons */
+.otp-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.otp-resend-button,
+.otp-next-button {
+    flex: 1;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.otp-resend-button {
+    background: #e5e7eb;
+    color: #333;
+}
+
+.otp-next-button {
+    background: #2563eb;
+    color: white;
+}
+
+.otp-resend-button:hover:not(:disabled) {
+    background: #d1d5db;
+}
+
+.otp-next-button:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.otp-resend-button:disabled,
+.otp-next-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+    .otp-modal {
+        padding: 30px 20px;
+    }
+
+    .otp-buttons {
+        flex-direction: column;
+    }
+}
+
+
+
+/* Main Login and Signup page */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #f3f4f6;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.auth-input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.auth-input-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.auth-input-group input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+.auth-input-group input:focus {
+    border-color: #2563eb;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-button:hover {
+    background: #1d4ed8;
+}
+
+.auth-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auth-message {
+    color: #dc2626;
+    margin: 12px 0;
+    text-align: center;
+}
+
+.auth-toggle {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.auth-toggle-button {
+    border: none;
+    background: none;
+    color: #2563eb;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.password-requirements {
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.password-requirements li {
+    margin: 5px 0;
+    color: #dc2626;
+}
+
+.password-requirements li.valid {
+    color: #16a34a;
+}

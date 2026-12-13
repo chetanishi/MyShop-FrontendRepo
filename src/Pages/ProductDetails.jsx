@@ -2,15 +2,18 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "./ProductDetails.css";
+import { useCart } from "../context/CartContext";
 
 function ProductDetails() {
     const { id } = useParams();
-    
+
     const navigate = useNavigate();
 
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    const { addToCart } = useCart();
 
     useEffect(() => {
         fetch(`https://dummyjson.com/products/${id}`)
@@ -72,9 +75,30 @@ function ProductDetails() {
                         {product.description}
                     </p>
 
-                    <h2 className="details-price">
-                        ${product.price}
-                    </h2>
+                    <div className="fashions-price">
+
+                        <span className="fashions-current-price">
+                            ₹{Math.round(
+                                product.price * 20
+                            ).toLocaleString("en-IN")}
+                        </span>
+
+                        <span className="fashions-old-price">
+                            ₹{Math.round(
+                                product.price *
+                                (1 + product.discountPercentage / 100) *
+                                85
+                            ).toLocaleString("en-IN")}
+                        </span>
+
+                        <span className="fashions-discount">
+                            {Math.round(
+                                product.discountPercentage
+                            )}% OFF
+                        </span>
+
+                    </div>
+
 
                     <p>
                         <strong>Brand:</strong> {product.brand || "N/A"}
@@ -108,7 +132,13 @@ function ProductDetails() {
                         <strong>Shipping:</strong> {product.shippingInformation}
                     </p>
 
-                    <button className="add-to-cart-btn">
+                    <button className="add-to-cart-btn" onClick={() => {
+                        addToCart({
+                            ...product,
+                            price: Math.round(product.price * 20),
+                            cartKey: `product-${product.id}`
+                        })
+                    }}>
                         Add to Cart
                     </button>
 

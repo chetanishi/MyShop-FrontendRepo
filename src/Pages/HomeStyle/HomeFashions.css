@@ -1,0 +1,305 @@
+
+
+
+/* Main Section */
+
+.home-fashions {
+    width: 100%;
+    padding: 25px 20px;
+    box-sizing: border-box;
+}
+
+/* Section Header */
+
+.home-fashions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.home-fashions-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.home-fashions-title h2 {
+    font-size: 24px;
+    margin: 0;
+    color: #172033;
+}
+
+.home-fashions-title p {
+    font-size: 14px;
+    color: #7b8494;
+    margin: 5px 0 0;
+}
+
+/* Fashions Icon */
+
+.fashions-icon {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #ec4899, #db2777);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+/* View All Button */
+
+.fashions-view-all {
+    padding: 10px 18px;
+    background: white;
+    color: #db2777;
+    border: 1px solid #db2777;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.fashions-view-all i {
+    margin-left: 8px;
+}
+
+.fashions-view-all:hover {
+    background: #db2777;
+    color: white;
+}
+
+/* Product Grid */
+
+.home-fashions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* Product Card */
+
+.home-fashions-card {
+    display: flex;
+    gap: 15px;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: white;
+    transition: 0.3s;
+    min-width: 0;
+}
+
+.home-fashions-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+}
+
+/* Product Image */
+
+.home-fashions-image {
+    width: 42%;
+    min-width: 0;
+    height: 180px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-fashions-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Product Information */
+
+.home-fashions-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.home-fashions-info h3 {
+    font-size: 16px;
+    color: #172033;
+    margin: 0 0 7px;
+}
+
+/* Rating */
+
+.fashions-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #7b8494;
+}
+
+.fashions-stars {
+    color: #f5a623;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+/* Price */
+
+.fashions-price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.fashions-current-price {
+    font-size: 19px;
+    font-weight: 700;
+    color: #172033;
+}
+
+.fashions-old-price {
+    font-size: 12px;
+    color: #9ca3af;
+    text-decoration: line-through;
+}
+
+.fashions-discount {
+    background: #fce7f3;
+    color: #db2777;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Description */
+
+.fashions-description {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #7b8494;
+    margin: 0 0 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Details Button */
+
+.fashions-details-btn {
+    width: 100%;
+    padding: 9px;
+    margin-top: auto;
+    background: white;
+    color: #db2777;
+    border: 1px solid #db2777;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.fashions-details-btn:hover {
+    background: #db2777;
+    color: white;
+}
+
+/* Loading */
+
+.fashions-loading {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .home-fashions-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+
+    .home-fashions {
+        padding: 20px 12px;
+    }
+
+    .home-fashions-card {
+        gap: 10px;
+        padding: 8px;
+    }
+
+    .home-fashions-image {
+        width: 38%;
+        height: 150px;
+    }
+
+    .home-fashions-info h3 {
+        font-size: 14px;
+    }
+
+    .fashions-current-price {
+        font-size: 16px;
+    }
+
+    .fashions-description {
+        font-size: 12px;
+    }
+
+    .home-fashions-title h2 {
+        font-size: 20px;
+    }
+
+    .fashions-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+
+    .fashions-view-all {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+}
+
+
+.fashions-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-size: 28px;
+    color: white;
+}
+
+.products-icon {
+    background: #ff8c42;
+}
+
+.electronics-icon {
+    background: #3182f6;
+}
+
+.fashions-icon {
+    background: #ec4899;
+}

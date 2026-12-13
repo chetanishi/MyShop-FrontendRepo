@@ -142,3 +142,45 @@
         font-size: 24px;
     }
 }
+
+.product-details-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.main-product-image {
+  width: 100%;
+  max-width: 450px;
+  height: 400px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.product-thumbnails {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.thumbnail-image {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.thumbnail-image:hover {
+  border-color: #999;
+}
+
+.active-thumbnail {
+  border-color: #007bff;
+}
+

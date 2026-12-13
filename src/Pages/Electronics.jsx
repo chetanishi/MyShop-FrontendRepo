@@ -9,6 +9,7 @@ import {
     fetchTablets,
     fetchMobile_Accessires
 } from "./ElectronicsAPI";
+import { useSearch } from "../context/SearchContext";
 
 
 function Electronics() {
@@ -20,6 +21,7 @@ function Electronics() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const navigate = useNavigate();
+    const {searchQuery} = useSearch();
 
     useEffect(() => {
 
@@ -44,6 +46,7 @@ function Electronics() {
             if (PhoneResult.status === "fulfilled") {
                 setMobiles(PhoneResult.value.products);
             }
+              // if api fails so else block handle it means it give error which api fail among multiple api
             else {
                 setError((prev) => [...prev, "Mobile"]);
             }
@@ -84,6 +87,19 @@ function Electronics() {
         );
     }
 
+    const ElectronicProduct = [
+         ...mobiles,
+         ...laptop,
+         ...tablets,
+         ...mobile_acc
+    ]
+
+     const ElectronicSearchProduct = ElectronicProduct.filter((product) => (
+         product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+         product.category.toLowerCase().includes(searchQuery.toLocaleString()) ||
+         product.category.toLowerCase().includes(searchQuery.toLowerCase())
+     ))
+
     return (
         <div className="products-container">
 
@@ -96,11 +112,12 @@ function Electronics() {
             }
 
             {/* Mobile Section */}
-            <h2 className="products-heading">Mobile</h2>
+            <h2 className="products-heading">Electronics Products</h2>
 
             <div className="products-grid">
                 {
-                    mobiles.map((item) => {
+                    ElectronicSearchProduct.length > 0 ? 
+                    ElectronicSearchProduct.map((item) => {
                         return (
                             <div className="product-card" key={item.id} onClick={() => navigate(`/electronic/${item.id}`)}>
 
@@ -124,134 +141,40 @@ function Electronics() {
                                         Category : {item.category}
                                     </p>
 
-                                    <p className="product-price">
-                                        Price : ${item.price}
-                                    </p>
+                                     <div className="fashions-price">
+
+                                <span className="fashions-current-price">
+                                    ₹{Math.round(
+                                        item.price * 20
+                                    ).toLocaleString("en-IN")}
+                                </span>
+
+                                <span className="fashions-old-price">
+                                    ₹{Math.round(
+                                        item.price *
+                                        (1 + item.discountPercentage / 100) *
+                                        85
+                                    ).toLocaleString("en-IN")}
+                                </span>
+
+                                <span className="fashions-discount">
+                                    {Math.round(
+                                        item.discountPercentage
+                                    )}% OFF
+                                </span>
+
+                            </div>
+
+
+                                       <button className="view-details-btn">
+                                            View Details
+                                        </button>
 
                                 </div>
                             </div>
                         );
-                    })
-                }
-            </div>
-
-            {/* Laptop Section */}
-            <h2 className="products-heading">Laptop</h2>
-
-            <div className="products-grid">
-                {
-                    laptop.map((item) => {
-                        return (
-                            <div className="product-card" key={item.id} onClick={() => navigate(`/elctronic/${item.id}`)}>
-
-                                <img
-                                    className="product-image"
-                                    src={item.images[0]}
-                                    alt={item.title}
-                                />
-
-                                <div className="product-info">
-
-                                    <h2 className="product-title">
-                                        Title : {item.title}
-                                    </h2>
-
-                                    <p className="product-description">
-                                        Description : {item.description}
-                                    </p>
-
-                                    <p className="product-category">
-                                        Category : {item.category}
-                                    </p>
-
-                                    <p className="product-price">
-                                        Price : ${item.price}
-                                    </p>
-
-                                </div>
-                            </div>
-                        );
-                    })
-                }
-            </div>
-
-            {/* Tablet Section */}
-            <h2 className="products-heading">Tablet</h2>
-
-            <div className="products-grid">
-                {
-                    tablets.map((item) => {
-                        return (
-                            <div className="product-card" key={item.id} onClick={() => navigate(`/electronic/${item.id}`)}>
-
-                                <img
-                                    className="product-image"
-                                    src={item.images[0]}
-                                    alt={item.title}
-                                />
-
-                                <div className="product-info">
-
-                                    <h2 className="product-title">
-                                        Title : {item.title}
-                                    </h2>
-
-                                    <p className="product-description">
-                                        Description : {item.description}
-                                    </p>
-
-                                    <p className="product-category">
-                                        Category : {item.category}
-                                    </p>
-
-                                    <p className="product-price">
-                                        Price : ${item.price}
-                                    </p>
-
-                                </div>
-                            </div>
-                        );
-                    })
-                }
-            </div>
-
-            {/* Mobile Accessories Section */}
-            <h2 className="products-heading">Mobile Accessories</h2>
-
-            <div className="products-grid">
-                {
-                    mobile_acc.map((item) => {
-                        return (
-                            <div className="product-card" key={item.id} onClick={() => navigate(`/electronic/${item.id}`)} >
-
-                                <img
-                                    className="product-image"
-                                    src={item.images[0]}
-                                    alt={item.title}
-                                />
-
-                                <div className="product-info">
-
-                                    <h2 className="product-title">
-                                        Title : {item.title}
-                                    </h2>
-
-                                    <p className="product-description">
-                                        Description : {item.description}
-                                    </p>
-
-                                    <p className="product-category">
-                                        Category : {item.category}
-                                    </p>
-
-                                    <p className="product-price">
-                                        Price : ${item.price}
-                                    </p>
-
-                                </div>
-                            </div>
-                        );
-                    })
+                    })  
+                    : <h2>Product Not Found</h2>
                 }
             </div>
 
