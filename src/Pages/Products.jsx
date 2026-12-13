@@ -13,7 +13,7 @@ function Products() {
     const { searchQuery } = useSearch();
 
 
-    // Filter products based on search query
+    
     const filteredProducts = products.filter(
         (item) =>
             item.id !== 19 &&

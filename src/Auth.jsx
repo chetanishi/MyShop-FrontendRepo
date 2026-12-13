@@ -26,7 +26,7 @@ function Auth() {
     // Login button loading
     const [loading, setLoading] = useState(false);
 
-    // OTP popup states
+    
     const [showOTP, setShowOTP] = useState(false);
     const [otp, setOtp] = useState("");
     const [seconds, setSeconds] = useState(OTP_DURATION);
@@ -34,7 +34,7 @@ function Auth() {
     const [resendLoading, setResendLoading] = useState(false);
     const [otpMessage, setOtpMessage] = useState("");
 
-    // Password validation - signup only
+    
     const passwordChecks = {
         length: formData.password.length >= 8,
         uppercase: /[A-Z]/.test(formData.password),
@@ -45,7 +45,7 @@ function Auth() {
 
     const passwordValid = Object.values(passwordChecks).every(Boolean);
 
-    // OTP countdown
+    
     useEffect(() => {
         if (!showOTP || seconds <= 0) return;
 
@@ -68,7 +68,7 @@ function Auth() {
         setMessage("");
     }
 
-    // LOGIN AND SIGNUP
+    
     async function handleSubmit(e) {
         e.preventDefault();
         setMessage("");
@@ -114,7 +114,7 @@ function Auth() {
 
             if (isLogin) {
                 if (result.otpRequired) {
-                    // Open OTP popup after OTP is sent
+                   
                     setOtp("");
                     setOtpMessage("");
                     setSeconds(OTP_DURATION);
@@ -141,12 +141,12 @@ function Auth() {
                 error.message || "Unable to connect to the server."
             );
         } finally {
-            // Always stop the login button loading state
+           
             setLoading(false);
         }
     }
 
-    // VERIFY OTP
+   
     async function handleVerifyOTP(e) {
         e.preventDefault();
         setOtpMessage("");
@@ -187,7 +187,7 @@ function Auth() {
                 throw new Error("Authentication token not received.");
             }
 
-            // Authenticate only after OTP verification
+            
             login(result.token);
 
             setShowOTP(false);
@@ -200,7 +200,7 @@ function Auth() {
         }
     }
 
-    // RESEND OTP
+    
     async function handleResendOTP() {
         setOtpMessage("");
 
@@ -229,7 +229,7 @@ function Auth() {
                 );
             }
 
-            // Start a fresh two-minute countdown
+           
             setOtp("");
             setSeconds(OTP_DURATION);
             setOtpMessage("A new OTP has been sent to your email.");
@@ -241,7 +241,7 @@ function Auth() {
         }
     }
 
-    // CLOSE OTP POPUP
+    
     function closeOTP() {
         setShowOTP(false);
         setOtp("");
@@ -320,7 +320,7 @@ function Auth() {
                             />
                         </div>
 
-                        {/* Password requirements - signup only */}
+                        
                         {!isLogin && (
                             <div className="password-requirements">
                                 <p>Password must contain:</p>
@@ -386,7 +386,7 @@ function Auth() {
                 </div>
             </div>
 
-            {/* OTP POPUP */}
+          
             {showOTP && (
                 <div className="otp-overlay">
                     <div className="otp-modal">
