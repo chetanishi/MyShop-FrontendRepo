@@ -2,14 +2,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import {
-    menCloth,
-    womenCloth,
-    womenTops,
-    mensShoes,
-    womensShoes
-} from "../FashionsAPI";
-
 import "../HomeStyle/HomeFashions.css";
 
 function HomeFashions() {
@@ -19,46 +11,25 @@ function HomeFashions() {
 
     const navigate = useNavigate();
 
-    // Fetch Fashion Products
+    // Fetch Fashion Products from MyShop API
     useEffect(() => {
 
         const fetchFashions = async () => {
 
             try {
 
-                const results = await Promise.allSettled([
-                    menCloth(),
-                    womenCloth(),
-                    womenTops(),
-                    mensShoes(),
-                    womensShoes()
-                ]);
+                const response = await fetch(
+                    "https://myshop-api-vcsj.onrender.com/api/fashions"
+                );
 
-                // Select one men's and one women's product
-                const menProduct =
-                    results[0].status === "fulfilled"
-                        ? results[0].value.products[0]
-                        : null;
+                if (!response.ok) {
+                    throw new Error("Failed to fetch fashion products");
+                }
 
-                const womenProduct =
-                    results[1].status === "fulfilled"
-                        ? results[1].value.products[0]
-                        : null;
+                const data = await response.json();
 
-                const menShoes = results[2].status === "fulfilled"
-                    ? results[3].value.products[2] : null;
-
-                const womenShoes = results[3].status === "fulfilled"
-                    ? results[4].value.products[4] : null;
-
-                const selectedProducts = [
-                    menProduct,
-                    womenProduct,
-                    menShoes,
-                    womenShoes
-                ].filter(Boolean);
-
-                setFashions(selectedProducts);
+                // Select first 4 fashion products
+                setFashions(data.fashions.slice(0, 4));
 
             } catch (error) {
 
@@ -75,7 +46,6 @@ function HomeFashions() {
 
     }, []);
 
-    // Loading State
     if (loading) {
         return (
             <p className="fashions-loading">
@@ -90,14 +60,18 @@ function HomeFashions() {
 
             {/* Section Header */}
             <div className="home-fashions-title">
+
                 <div className="fashions-icon">
                     👕
                 </div>
+
                 <div>
                     <h2>Fashions</h2>
                     <p>Trendy fashion for everyone</p>
                 </div>
+
             </div>
+
             {/* Fashion Cards */}
             <div className="home-fashions-grid">
 
@@ -105,14 +79,14 @@ function HomeFashions() {
 
                     <div
                         className="home-fashions-card"
-                        key={item.id}
+                        key={item._id}
                     >
 
                         {/* Product Image */}
                         <div className="home-fashions-image">
 
                             <img
-                                src={item.thumbnail}
+                                src={item.image}
                                 alt={item.title}
                             />
 
@@ -123,40 +97,24 @@ function HomeFashions() {
 
                             <h3>{item.title}</h3>
 
-                            {/* Rating */}
-                            <div className="fashions-rating">
-
-                                <span className="fashions-stars">
-                                    ★★★★★
-                                </span>
-
-                                <span>
-                                    {item.rating}
-                                </span>
-
-                            </div>
-
                             {/* Price */}
                             <div className="fashions-price">
 
                                 <span className="fashions-current-price">
-                                    ₹{Math.round(
-                                        item.price * 20
-                                    ).toLocaleString("en-IN")}
+                                    ₹{Math.round(item.price).toLocaleString("en-IN")}
                                 </span>
 
                                 <span className="fashions-old-price">
                                     ₹{Math.round(
-                                        item.price *
-                                        (1 + item.discountPercentage / 100) *
-                                        85
+                                        item.discountPercentage > 0 &&
+                                        item.discountPercentage < 100
+                                            ? item.price / (1 - item.discountPercentage / 100)
+                                            : item.price
                                     ).toLocaleString("en-IN")}
                                 </span>
 
                                 <span className="fashions-discount">
-                                    {Math.round(
-                                        item.discountPercentage
-                                    )}% OFF
+                                    {Math.round(item.discountPercentage)}% OFF
                                 </span>
 
                             </div>
@@ -170,7 +128,7 @@ function HomeFashions() {
                             <button
                                 className="fashions-details-btn"
                                 onClick={() =>
-                                    navigate(`/fashion/${item.id}`)
+                                    navigate(`/fashion/${item._id}`)
                                 }
                             >
                                 View Details

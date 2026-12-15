@@ -13,21 +13,20 @@ function Products() {
     const { searchQuery } = useSearch();
 
 
-    
+
     const filteredProducts = products.filter(
         (item) =>
-            item.id !== 19 &&
-            (
-                item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                item.category.toLowerCase().includes(searchQuery.toLowerCase())
-            )
+        (
+            item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            item.category.toLowerCase().includes(searchQuery.toLowerCase())
+        )
     );
 
     console.log(filteredProducts.length);
 
     useEffect(() => {
-        fetch("https://dummyjson.com/products")
+        fetch("https://myshop-api-vcsj.onrender.com/api/products")
             .then((response) => {
                 return response.json();
             })
@@ -62,14 +61,14 @@ function Products() {
                             return (
                                 <div
                                     className="product-card"
-                                    key={item.id}
+                                    key={item._id}
                                     onClick={() =>
-                                        navigate(`/product/${item.id}`)
+                                        navigate(`/product/${item._id}`)
                                     }
                                 >
                                     <img
                                         className="product-image"
-                                        src={item.images[0]}
+                                        src={item.image}
                                         alt={item.title}
                                     />
 
@@ -90,28 +89,22 @@ function Products() {
                                         <div className="fashions-price">
 
                                             <span className="fashions-current-price">
-                                                ₹{Math.round(
-                                                    item.price * 20
-                                                ).toLocaleString("en-IN")}
+                                                ₹{item.price.toLocaleString("en-IN")}
                                             </span>
 
                                             <span className="fashions-old-price">
                                                 ₹{Math.round(
-                                                    item.price *
-                                                    (1 + item.discountPercentage / 100) *
-                                                    85
+                                                    item.price / (1 - item.discountPercentage / 100)
                                                 ).toLocaleString("en-IN")}
                                             </span>
 
                                             <span className="fashions-discount">
-                                                {Math.round(
-                                                    item.discountPercentage
-                                                )}% OFF
+                                                {Math.round(item.discountPercentage)}% OFF
                                             </span>
 
                                         </div>
 
-                                      
+
 
                                         <button className="view-details-btn" >
                                             View Details

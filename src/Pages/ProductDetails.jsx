@@ -6,7 +6,6 @@ import { useCart } from "../context/CartContext";
 
 function ProductDetails() {
     const { id } = useParams();
-
     const navigate = useNavigate();
 
     const [product, setProduct] = useState(null);
@@ -16,32 +15,40 @@ function ProductDetails() {
     const { addToCart } = useCart();
 
     useEffect(() => {
-        fetch(`https://dummyjson.com/products/${id}`)
-            .then((response) => {
+        const fetchProduct = async () => {
+            try {
+                setLoading(true);
+                setError("");
+
+                const response = await fetch(
+                    `https://myshop-api-vcsj.onrender.com/api/products/${id}`
+                );
+
                 if (!response.ok) {
                     throw new Error("Product not found");
                 }
 
-                return response.json();
-            })
-            .then((data) => {
-                setProduct(data);
-                setLoading(false);
-            })
-            .catch((error) => {
-                console.log("Error Fetching Product: ", error);
-                setError(error.message);
-                setLoading(false);
-            });
+                const data = await response.json();
 
+                // Your backend returns { success, product }
+                setProduct(data.product);
+            } catch (error) {
+                console.log("Error Fetching Product:", error);
+                setError(error.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchProduct();
     }, [id]);
 
     if (loading) {
         return <h2 className="loading">Loading Product Details...</h2>;
     }
 
-    if (error) {
-        return <h2 className="error-message">{error}</h2>;
+    if (error || !product) {
+        return <h2 className="error-message">{error || "Product not found"}</h2>;
     }
 
     return (
@@ -58,7 +65,7 @@ function ProductDetails() {
 
                 <div className="product-details-image">
                     <img
-                        src={product.images[0]}
+                        src={product.image}
                         alt={product.title}
                     />
                 </div>
@@ -78,34 +85,23 @@ function ProductDetails() {
                     <div className="fashions-price">
 
                         <span className="fashions-current-price">
-                            ₹{Math.round(
-                                product.price * 20
-                            ).toLocaleString("en-IN")}
+                            ₹{product.price.toLocaleString("en-IN")}
                         </span>
 
                         <span className="fashions-old-price">
                             ₹{Math.round(
-                                product.price *
-                                (1 + product.discountPercentage / 100) *
-                                85
+                                product.price / (1 - product.discountPercentage / 100)
                             ).toLocaleString("en-IN")}
                         </span>
 
                         <span className="fashions-discount">
-                            {Math.round(
-                                product.discountPercentage
-                            )}% OFF
+                            {Math.round(product.discountPercentage)}% OFF
                         </span>
 
                     </div>
 
-
                     <p>
                         <strong>Brand:</strong> {product.brand || "N/A"}
-                    </p>
-
-                    <p>
-                        <strong>Rating:</strong> ⭐ {product.rating}
                     </p>
 
                     <p>
@@ -113,32 +109,19 @@ function ProductDetails() {
                     </p>
 
                     <p>
-                        <strong>Availability:</strong> {product.availabilityStatus}
-                    </p>
-
-                    <p>
                         <strong>Discount:</strong> {product.discountPercentage}%
                     </p>
 
-                    <p>
-                        <strong>SKU:</strong> {product.sku}
-                    </p>
-
-                    <p>
-                        <strong>Warranty:</strong> {product.warrantyInformation}
-                    </p>
-
-                    <p>
-                        <strong>Shipping:</strong> {product.shippingInformation}
-                    </p>
-
-                    <button className="add-to-cart-btn" onClick={() => {
-                        addToCart({
-                            ...product,
-                            price: Math.round(product.price * 20),
-                            cartKey: `product-${product.id}`
-                        })
-                    }}>
+                    <button
+                        className="add-to-cart-btn"
+                        onClick={() => {
+                            addToCart({
+                                ...product,
+                                price: product.price,
+                                cartKey: `product-${product._id}`
+                            });
+                        }}
+                    >
                         Add to Cart
                     </button>
 

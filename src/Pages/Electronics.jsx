@@ -2,182 +2,118 @@
 import "./Products.css";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
-import {
-    fetchLaptop,
-    fetchPhones,
-    fetchTablets,
-    fetchMobile_Accessires
-} from "./ElectronicsAPI";
 import { useSearch } from "../context/SearchContext";
 
-
 function Electronics() {
-
-    const [mobiles, setMobiles] = useState([]);
-    const [laptop, setLaptop] = useState([]);
-    const [tablets, setTablets] = useState([]);
-    const [mobile_acc, setMobile_acc] = useState([]);
+    const [electronics, setElectronics] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const navigate = useNavigate();
-    const {searchQuery} = useSearch();
+    const { searchQuery } = useSearch();
 
     useEffect(() => {
+        const fetchElectronics = async () => {
+            try {
+                const response = await fetch(
+                    "https://myshop-api-vcsj.onrender.com/api/electronics"
+                );
 
-        const ElectronicAPI = async () => {
-            setLoading(true);
-            setError([]);
+                if (!response.ok) {
+                    throw new Error("Failed to fetch electronics");
+                }
 
-            const result = await Promise.allSettled([
-               fetchPhones(),
-               fetchLaptop(),
-               fetchTablets(),
-               fetchMobile_Accessires()
-            ]);
-
-            const [
-                PhoneResult,
-                LaptopResult,
-                TabletResult,
-                Mobile_AccResult
-            ] = result;
-
-            if (PhoneResult.status === "fulfilled") {
-                setMobiles(PhoneResult.value.products);
+                const data = await response.json();
+                setElectronics(data.electronics);
+            } catch (err) {
+                console.error("Electronics API Error:", err);
+                setError("Unable to load electronics products");
+            } finally {
+                setLoading(false);
             }
-              // if api fails so else block handle it means it give error which api fail among multiple api
-            else {
-                setError((prev) => [...prev, "Mobile"]);
-            }
-
-            if (LaptopResult.status === "fulfilled") {
-                setLaptop(LaptopResult.value.products);
-            }
-            else {
-                setError((prev) => [...prev, "Laptop"]);
-            }
-
-            if (TabletResult.status === "fulfilled") {
-                setTablets(TabletResult.value.products);
-            }
-            else {
-                setError((prev) => [...prev, "Tablets"]);
-            }
-
-            if (Mobile_AccResult.status === "fulfilled") {
-                setMobile_acc(Mobile_AccResult.value.products);
-            }
-            else {
-                setError((prev) => [...prev, "Mobile_Acc"]);
-            }
-
-            setLoading(false);
         };
 
-        ElectronicAPI();
-
+        fetchElectronics();
     }, []);
 
     if (loading) {
-        return (
-            <h2 className="loading">
-                Electronic Products Loading...
-            </h2>
-        );
+        return <h2 className="loading">Electronics Products Loading...</h2>;
     }
 
-    const ElectronicProduct = [
-         ...mobiles,
-         ...laptop,
-         ...tablets,
-         ...mobile_acc
-    ]
+    if (error) {
+        return <h2 className="error-message">{error}</h2>;
+    }
 
-     const ElectronicSearchProduct = ElectronicProduct.filter((product) => (
-         product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-         product.category.toLowerCase().includes(searchQuery.toLocaleString()) ||
-         product.category.toLowerCase().includes(searchQuery.toLowerCase())
-     ))
+    const ElectronicSearchProduct = electronics.filter((product) =>
+        product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        product.description.toLowerCase().includes(searchQuery.toLowerCase())
+    );
 
     return (
         <div className="products-container">
 
-            {
-                error.length > 0 && (
-                    <p className="error-message">
-                        Unable To Loads : {error.join(", ")}
-                    </p>
-                )
-            }
-
-            {/* Mobile Section */}
             <h2 className="products-heading">Electronics Products</h2>
 
             <div className="products-grid">
-                {
-                    ElectronicSearchProduct.length > 0 ? 
-                    ElectronicSearchProduct.map((item) => {
-                        return (
-                            <div className="product-card" key={item.id} onClick={() => navigate(`/electronic/${item.id}`)}>
+                {ElectronicSearchProduct.length > 0 ? (
+                    ElectronicSearchProduct.map((item) => (
+                        <div
+                            className="product-card"
+                            key={item._id}
+                            onClick={() => navigate(`/electronic/${item._id}`)}
+                        >
+                            <img
+                                className="product-image"
+                                src={item.image}
+                                alt={item.title}
+                            />
 
-                                <img
-                                    className="product-image"
-                                    src={item.images[0]}
-                                    alt={item.title}
-                                />
+                            <div className="product-info">
 
-                                <div className="product-info">
+                                <h2 className="product-title">
+                                    Title : {item.title}
+                                </h2>
 
-                                    <h2 className="product-title">
-                                        Title : {item.title}
-                                    </h2>
+                                <p className="product-description">
+                                    Description : {item.description}
+                                </p>
 
-                                    <p className="product-description">
-                                        Description : {item.description}
-                                    </p>
+                                <p className="product-category">
+                                    Category : {item.category}
+                                </p>
 
-                                    <p className="product-category">
-                                        Category : {item.category}
-                                    </p>
+                                <div className="fashions-price">
 
-                                     <div className="fashions-price">
+                                    <span className="fashions-current-price">
+                                        ₹{Math.round(item.price).toLocaleString("en-IN")}
+                                    </span>
 
-                                <span className="fashions-current-price">
-                                    ₹{Math.round(
-                                        item.price * 20
-                                    ).toLocaleString("en-IN")}
-                                </span>
+                                    <span className="fashions-old-price">
+                                        ₹{Math.round(
+                                            item.discountPercentage > 0 &&
+                                            item.discountPercentage < 100
+                                                ? item.price / (1 - item.discountPercentage / 100)
+                                                : item.price
+                                        ).toLocaleString("en-IN")}
+                                    </span>
 
-                                <span className="fashions-old-price">
-                                    ₹{Math.round(
-                                        item.price *
-                                        (1 + item.discountPercentage / 100) *
-                                        85
-                                    ).toLocaleString("en-IN")}
-                                </span>
-
-                                <span className="fashions-discount">
-                                    {Math.round(
-                                        item.discountPercentage
-                                    )}% OFF
-                                </span>
-
-                            </div>
-
-
-                                       <button className="view-details-btn">
-                                            View Details
-                                        </button>
+                                    <span className="fashions-discount">
+                                        {Math.round(item.discountPercentage)}% OFF
+                                    </span>
 
                                 </div>
-                            </div>
-                        );
-                    })  
-                    : <h2>Product Not Found</h2>
-                }
-            </div>
 
+                                <button className="view-details-btn">
+                                    View Details
+                                </button>
+
+                            </div>
+                        </div>
+                    ))
+                ) : (
+                    <h2>Product Not Found</h2>
+                )}
+            </div>
         </div>
     );
 }

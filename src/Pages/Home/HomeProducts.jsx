@@ -1,5 +1,4 @@
 
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../HomeStyle/HomeProducts.css";
@@ -11,13 +10,13 @@ function HomeProducts() {
 
     const navigate = useNavigate();
 
-    // Fetch products
+    // Fetch products from MyShop API
     useEffect(() => {
 
         const fetchProducts = async () => {
             try {
                 const response = await fetch(
-                    "https://dummyjson.com/products?limit=2"
+                    "https://myshop-api-vcsj.onrender.com/api/products"
                 );
 
                 if (!response.ok) {
@@ -26,7 +25,8 @@ function HomeProducts() {
 
                 const data = await response.json();
 
-                setProducts(data.products);
+                // Select first 2 products
+                setProducts(data.products.slice(0, 2));
 
             } catch (error) {
                 console.log(error.message);
@@ -48,28 +48,31 @@ function HomeProducts() {
         <section className="home-products">
 
             {/* Section Header */}
-          <div className="home-products-title">
-    <div className="products-icon">
-        🛒
-    </div>
-    <div>
-        <h2>Products</h2>
-        <p>Explore our latest products</p>
-    </div>
-</div>
+            <div className="home-products-title">
+                <div className="products-icon">
+                    🛒
+                </div>
+                <div>
+                    <h2>Products</h2>
+                    <p>Explore our latest products</p>
+                </div>
+            </div>
 
             {/* Product Cards */}
             <div className="home-products-grid">
 
                 {products.map((product) => (
 
-                    <div className="home-product-card" key={product.id}>
+                    <div
+                        className="home-product-card"
+                        key={product._id}
+                    >
 
                         {/* Product Image */}
                         <div className="home-product-image">
 
                             <img
-                                src={product.thumbnail}
+                                src={product.image}
                                 alt={product.title}
                             />
 
@@ -80,29 +83,25 @@ function HomeProducts() {
 
                             <h3>{product.title}</h3>
 
-                            <div className="home-product-rating">
-                                <span className="stars">★★★★★</span>
-                                <span className="rating-number">
-                                    {product.rating}
-                                </span>
-                            </div>
-
                             <div className="home-product-price">
+
                                 <span className="current-price">
-                                    ₹{Math.round(product.price * 20)}
+                                    ₹{Math.round(product.price).toLocaleString("en-IN")}
                                 </span>
 
                                 <span className="old-price">
                                     ₹{Math.round(
-                                        product.price *
-                                        (1 + product.discountPercentage / 100) *
-                                        10
-                                    )}
+                                        product.discountPercentage > 0 &&
+                                        product.discountPercentage < 100
+                                            ? product.price / (1 - product.discountPercentage / 100)
+                                            : product.price
+                                    ).toLocaleString("en-IN")}
                                 </span>
 
                                 <span className="discount">
                                     {Math.round(product.discountPercentage)}% OFF
                                 </span>
+
                             </div>
 
                             <p className="home-product-description">
@@ -112,7 +111,7 @@ function HomeProducts() {
                             <button
                                 className="home-product-btn"
                                 onClick={() =>
-                                    navigate(`/product/${product.id}`)
+                                    navigate(`/product/${product._id}`)
                                 }
                             >
                                 View Details
