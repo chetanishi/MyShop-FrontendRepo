@@ -21,7 +21,7 @@ function ProductDetails() {
                 setError("");
 
                 const response = await fetch(
-                    `https://myshop-api-vcsj.onrender.com/api/products/${id}`
+                    `http://localhost:3000/api/products/${id}`
                 );
 
                 if (!response.ok) {

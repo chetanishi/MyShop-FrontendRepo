@@ -27,7 +27,7 @@ function FashionDetails() {
             try {
 
                 const response = await fetch(
-                    `https://myshop-api-vcsj.onrender.com/api/fashions/${id}`
+                    `http://localhost:3000/api/fashions/${id}`
                 );
 
                 if (!response.ok) {

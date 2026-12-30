@@ -26,7 +26,7 @@ function ElectronicsDetails() {
             try {
 
                 const response = await fetch(
-                    `https://myshop-api-vcsj.onrender.com/api/electronics/${id}`
+                    `http://localhost:3000/api/electronics/${id}`
                 );
 
                 if (!response.ok) {

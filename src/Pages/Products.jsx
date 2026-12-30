@@ -26,7 +26,7 @@ function Products() {
     console.log(filteredProducts.length);
 
     useEffect(() => {
-        fetch("https://myshop-api-vcsj.onrender.com/api/products")
+        fetch("http://localhost:3000/api/products")
             .then((response) => {
                 return response.json();
             })

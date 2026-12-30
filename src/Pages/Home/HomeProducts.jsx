@@ -16,7 +16,7 @@ function HomeProducts() {
         const fetchProducts = async () => {
             try {
                 const response = await fetch(
-                    "https://myshop-api-vcsj.onrender.com/api/products"
+                    "http://localhost:3000/api/products"
                 );
 
                 if (!response.ok) {
@@ -26,7 +26,7 @@ function HomeProducts() {
                 const data = await response.json();
 
                 // Select first 2 products
-                setProducts(data.products.slice(0, 2));
+                setProducts(data.products.slice(0, 6));
 
             } catch (error) {
                 console.log(error.message);

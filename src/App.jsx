@@ -9,9 +9,11 @@ import ElectronicsDetails from "./Pages/ElectronicsDetails";
 import Fashions from "./Pages/Fashions";
 import FashionDetails from "./Pages/FashionDetails";
 import Cart from "./Pages/Cart";
-import ScrollToTop from "./ScrollBtn/ScrollToTop";
+// import ScrollToTop from "./ScrollBtn/ScrollToTop";
 import Auth from "./Auth";
 import ProtectedRoute from "./context/ProtectedRoute";
+import ChatBot from "./components/ChatBot/ChatBot";
+import Footer from "./footer";
 
 function App() {
     return (
@@ -37,7 +39,8 @@ function App() {
                 </Route>
             </Routes>
 
-            <ScrollToTop />
+               <ChatBot /> 
+               <Footer />
         </>
     );
 }

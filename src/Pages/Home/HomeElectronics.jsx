@@ -19,7 +19,7 @@ function HomeElectronics() {
             try {
 
                 const response = await fetch(
-                    "https://myshop-api-vcsj.onrender.com/api/electronics"
+                    "http://localhost:3000/api/electronics"
                 );
 
                 if (!response.ok) {
