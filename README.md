@@ -12,32 +12,32 @@ The main objective of this project is to combine traditional e-commerce function
 
 
 ### 🏠 Homepage
-![MyShop Homepage](./screenshots/homepage.png)
+![MyShop Homepage](./src/screenshots/homepage.png)
 
 ### SignUp Page
 ![SignUp](./screenshots/signup page.png)
 
 ### 🔐 Login & OTP Authentication
-![Login Page](./screenshots/login.png)
+![Login Page](./src/screenshots/login.png)
 
 ### OTP Page
-![OTP](./screenshots/otp img.png)
+![OTP](./src/screenshots/otp img.png)
 
 
 ### 📱 Electronics Section
-![Electronics Section](./screenshots/electronics.png)
+![Electronics Section](./src/screenshots/electronics.png)
 
 ### 👕 Fashion Section
-![Fashion Section](./screenshots/fashion.png)
+![Fashion Section](./src/screenshots/fashion.png)
 
 ### 🛍️ Products Section
-![Products Section](./screenshots/products.png)
+![Products Section](./src/screenshots/products.png)
 
 ### 📦 Product Details
-![Product Details](./screenshots/product-details.png)
+![Product Details](./src/screenshots/product-details.png)
 
 ### 🛒 Shopping Cart
-![Shopping Cart](./screenshots/cart.png)
+![Shopping Cart](./src/screenshots/cart.png)
 
 
 
