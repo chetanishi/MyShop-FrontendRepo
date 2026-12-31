@@ -15,7 +15,7 @@ The main objective of this project is to combine traditional e-commerce function
 ![MyShop Homepage](./src/screenshots/homepage.png)
 
 ### SignUp Page
-![SignUp](./screenshots/signuppage.png)
+![SignUp](./src/screenshots/signuppage.png)
 
 ### 🔐 Login & OTP Authentication
 ![Login Page](./src/screenshots/login.png)
@@ -28,7 +28,7 @@ The main objective of this project is to combine traditional e-commerce function
 ![Electronics Section](./src/screenshots/electronics.png)
 
 ### 👕 Fashion Section
-![Fashion Section](./src/screenshots/fashion.png)
+![Fashion Section](./src/screenshots/fashions.png)
 
 ### 🛍️ Products Section
 ![Products Section](./src/screenshots/product.png)
